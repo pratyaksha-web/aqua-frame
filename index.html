@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>AquaFrame — Photography Portfolio</title>
+<style>
+  
+  :root{
+    --bg: #f6fbff;
+    --card: #ffffff;
+    --muted: #6c7a85;
+    --text: #0b3b57;      /* deep blue text */
+    --accent: #2b7cae;    /* primary blue */
+    --accent-2:#70a8d6;   /* lighter blue */
+    --soft: #eaf6ff;      /* pale blue backgrounds */
+    --radius:12px;
+    --shadow: 0 12px 36px rgba(11,59,87,0.06);
+    --maxw:1100px;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    background: linear-gradient(180deg,var(--bg), #f0f8ff);
+    color:var(--text);
+    -webkit-font-smoothing:antialiased;
+    line-height:1.45;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 16px}
+
+  /* Header */
+  header{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white;padding:14px 0;position:sticky;top:0;z-index:80;box-shadow:0 6px 20px rgba(11,59,87,0.06)}
+  .header-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:var(--maxw);margin:0 auto;padding:0 16px}
+  .brand{display:flex;gap:12px;align-items:center;font-weight:900}
+  .logo-box{width:44px;height:44px;border-radius:8px;background:rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:center;font-weight:900}
+  nav{display:flex;gap:12px;align-items:center}
+  nav a{color:white;font-weight:700;padding:6px 8px;border-radius:8px}
+  nav a:hover{background:rgba(255,255,255,0.06)}
+
+  /* Hero */
+  .hero{max-width:var(--maxw);margin:22px auto;padding:0 16px;display:flex;gap:18px;align-items:center}
+  .hero-left{flex:1;padding:18px;border-radius:var(--radius);background:var(--card);box-shadow:var(--shadow)}
+  .hero-left h1{margin:0;color:var(--accent);font-size:1.6rem}
+  .hero-left p{margin:8px 0 0;color:var(--muted)}
+  .hero-right{width:340px;min-width:260px}
+  .hero-img{width:100%;height:220px;border-radius:12px;object-fit:cover;background:var(--soft)}
+
+  /* Layout */
+  main{max-width:var(--maxw);margin:18px auto;padding:0 16px 80px}
+  .layout{display:grid;grid-template-columns:1fr 320px;gap:18px}
+
+  /* Gallery filters & grid */
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .filter-btn{background:var(--soft);border:1px solid rgba(43,124,174,0.08);padding:8px 10px;border-radius:999px;cursor:pointer;font-weight:700;color:var(--accent)}
+  .filter-btn.active{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white;border:none}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:12px}
+  .card{background:var(--card);border-radius:10px;padding:12px;box-shadow:var(--shadow)}
+  .thumb{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:8px;cursor:pointer;background:var(--soft)}
+
+  /* Lightbox / detail */
+  .lightbox{position:fixed;inset:0;background:rgba(3,20,30,0.6);display:none;align-items:center;justify-content:center;z-index:140;padding:18px}
+  .lightbox .panel{width:100%;max-width:980px;background:var(--card);border-radius:12px;padding:12px;box-shadow:0 30px 80px rgba(3,20,30,0.5);max-height:92vh;overflow:auto}
+  .lightbox img{width:100%;height:520px;max-height:60vh;object-fit:cover;border-radius:8px}
+
+  /* Booking form */
+  .widget h3{margin:0 0 8px;color:var(--accent)}
+  form input, form textarea, form select{width:100%;padding:10px;border-radius:8px;border:1px solid #eef8ff;margin-top:8px;font-family:inherit}
+  .btn{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white;padding:10px 12px;border-radius:8px;border:none;font-weight:800;cursor:pointer}
+
+  /* Footer */
+  footer{margin-top:18px;padding:18px;text-align:center;color:var(--muted);font-size:0.95rem}
+
+  @media (max-width:980px){
+    .layout{grid-template-columns:1fr}
+    .hero{flex-direction:column}
+    .hero-right{width:100%}
+    .lightbox img{height:auto;max-height:60vh}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner wrap">
+    <div class="brand">
+      <div class="logo-box">AF</div>
+      <div>AquaFrame</div>
+    </div>
+
+    <nav aria-label="Main nav">
+      <a href="#portfolio">Portfolio</a>
+      <a href="#about">About</a>
+      <a href="#book">Book</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-left">
+    <h1>Hi — I'm Priya, a photographer</h1>
+    <p class="muted">I capture portraits, landscapes and wedding moments. Simple, honest photography with a calm, editorial aesthetic. Browse the gallery and book a session below.</p>
+
+    <div class="filters" id="filters" aria-label="Filter gallery">
+      <!-- buttons inserted by JS -->
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <img class="hero-img" src="hero-photo.jpg" alt="hero sample">
+  </div>
+</section>
+
+<main>
+  <div class="layout wrap">
+    <!-- Left: Gallery -->
+    <section id="portfolio">
+      <div class="card">
+        <h2 style="margin:0;color:var(--accent)">Portfolio</h2>
+        <p class="muted" style="margin-top:6px">Click any image to view larger and see details.</p>
+
+        <div id="gallery" class="grid" aria-live="polite">
+          
+        </div>
+      </div>
+    </section>
+
+    <!-- Right: Booking & about -->
+    <aside>
+      <div class="card" id="about">
+        <h3>About</h3>
+        <p class="muted">Priya Sharma — portrait & wedding photographer. Available for shoots in and around your city. Friendly, professional and easygoing.</p>
+      </div>
+
+      <div class="card" id="book" style="margin-top:12px">
+        <h3>Book a session</h3>
+        <form id="bookForm" onsubmit="submitBooking(event)">
+          <label class="muted">Service</label>
+          <select id="service" required>
+            <option value="">Select a service</option>
+            <option>Portrait session</option>
+            <option>Wedding coverage</option>
+            <option>Couple / Engagement</option>
+            <option>Event photography</option>
+          </select>
+
+          <label class="muted">Preferred date</label>
+          <input id="date" type="date" required>
+
+          <label class="muted">Name</label>
+          <input id="bname" placeholder="Your full name" required>
+
+          <label class="muted">Contact (phone or email)</label>
+          <input id="bcontact" placeholder="Phone or email" required>
+
+          <label class="muted">Message (optional)</label>
+          <textarea id="bmsg" rows="4" placeholder="Tell me a bit about the shoot..."></textarea>
+
+          <div style="margin-top:10px;display:flex;gap:8px">
+            <button class="btn" type="submit">Request Booking</button>
+            <button type="button" onclick="clearBooking()" style="padding:10px;border-radius:8px;border:1px solid #eef8ff;background:white">Clear</button>
+          </div>
+          <div id="bookMsg" class="muted" style="margin-top:8px"></div>
+        </form>
+      </div>
+
+      <div class="card" style="margin-top:12px">
+        <h3>Contact</h3>
+        <div class="muted">Email: priya@aquaframe.photo<br>Phone: +91 90000 00000</div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">© AquaFrame • All rights reserved • Built with care</div>
+</footer>
+
+<!-- Lightbox / Detail view -->
+<div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
+  <div class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div>
+        <h3 id="ltTitle" style="margin:0;color:var(--accent)"></h3>
+        <div id="ltMeta" class="muted" style="margin-top:6px"></div>
+      </div>
+      <div>
+        <button onclick="closeLightbox()" style="background:#f0fafc;border:none;padding:8px 10px;border-radius:8px;cursor:pointer">Close</button>
+      </div>
+    </div>
+    <img id="ltImg" src="" alt="" style="margin-top:12px;border-radius:8px">
+    <div id="ltDesc" style="margin-top:12px;color:var(--muted)"></div>
+  </div>
+</div>
+
+<script>
+
+const photos = [
+  { id:'g1', title:'Portrait — Soft Light', category:'Portrait', img:'portrait-1.jpg', desc:'Studio portrait using soft window light.' },
+  { id:'g2', title:'Portrait — Outdoor', category:'Portrait', img:'portrait-2.jpg', desc:'Golden-hour portrait in the park.' },
+  { id:'g3', title:'Portrait — Vintage', category:'Portrait', img:'portrait-3.jpg', desc:'Editorial style portrait with vintage tones.' },
+
+  { id:'g4', title:'Landscape — Misty Hills', category:'Landscape', img:'landscape-1.jpg', desc:'Misty morning hills with layered light.' },
+  { id:'g5', title:'Landscape — Coastal Light', category:'Landscape', img:'landscape-2.jpg', desc:'Sunset on the shoreline, long exposure.' },
+
+  { id:'g6', title:'Wedding — Vows', category:'Wedding', img:'wedding-1.jpg', desc:'Emotional vows moment captured candidly.' },
+  { id:'g7', title:'Wedding — Dance', category:'Wedding', img:'wedding-2.jpg', desc:'First dance, low-light environment.' },
+
+  { id:'g8', title:'Street — Rainy Night', category:'Street', img:'street-1.jpg', desc:'Reflections and neon on wet streets.' },
+  { id:'g9', title:'Street — Market Life', category:'Street', img:'street-2.jpg', desc:'Colorful market scene with candid subjects.' }
+];
+
+/* categories derived from data */
+const categories = ['All', ...new Set(photos.map(p=>p.category))];
+
+/* DOM refs */
+const filtersEl = document.getElementById('filters');
+const galleryEl = document.getElementById('gallery');
+const lightbox = document.getElementById('lightbox');
+const ltImg = document.getElementById('ltImg');
+const ltTitle = document.getElementById('ltTitle');
+const ltMeta = document.getElementById('ltMeta');
+const ltDesc = document.getElementById('ltDesc');
+
+/* bookings saved to localStorage */
+const BOOK_KEY = 'aquaframe_bookings_v1';
+let bookings = JSON.parse(localStorage.getItem(BOOK_KEY) || '[]');
+
+/* render filters */
+function initFilters(){
+  filtersEl.innerHTML = '';
+  categories.forEach(cat=>{
+    const btn = document.createElement('button');
+    btn.className = 'filter-btn';
+    btn.textContent = cat;
+    btn.onclick = ()=> { setActiveFilter(btn); renderGallery(cat === 'All' ? photos : photos.filter(p=>p.category===cat)); };
+    filtersEl.appendChild(btn);
+    if(cat==='All') btn.classList.add('active');
+  });
+}
+function setActiveFilter(btn){
+  [...filtersEl.children].forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+/* render gallery  */
+function renderGallery(list){
+  galleryEl.innerHTML = '';
+  list.forEach(p=>{
+    const el = document.createElement('div');
+    el.innerHTML = `<img class="thumb" src="${p.img}" alt="${p.title}" data-id="${p.id}" />`;
+    galleryEl.appendChild(el);
+  });
+  // attach click
+  galleryEl.querySelectorAll('.thumb').forEach(img=>{
+    img.addEventListener('click', (e)=> openLightbox(e.target.dataset.id));
+  });
+}
+
+/* Lightbox open/close */
+function openLightbox(id){
+  const p = photos.find(x=>x.id===id);
+  if(!p) return;
+  ltImg.src = p.img;
+  ltTitle.textContent = p.title;
+  ltMeta.textContent = p.category;
+  ltDesc.textContent = p.desc;
+  lightbox.style.display = 'flex';
+}
+function closeLightbox(){ lightbox.style.display = 'none'; }
+
+/* Booking form */
+function submitBooking(e){
+  e.preventDefault();
+  const service = document.getElementById('service')?.value || document.getElementById('service')?.textContent;
+  const date = document.getElementById('date').value;
+  const name = document.getElementById('bname').value.trim();
+  const contact = document.getElementById('bcontact').value.trim();
+  const msg = document.getElementById('bmsg').value.trim();
+  if(!service || !date || !name || !contact){
+    document.getElementById('bookMsg').textContent = 'Please complete required fields (service, date, name, contact).';
+    return;
+  }
+  const obj = { id:'BK-'+Date.now(), service, date, name, contact, msg, time:Date.now() };
+  bookings.unshift(obj);
+  localStorage.setItem(BOOK_KEY, JSON.stringify(bookings));
+  document.getElementById('bookMsg').textContent = 'Thanks! Your booking request has been saved. I will contact you soon.';
+  // clear
+  document.getElementById('service').value = '';
+  document.getElementById('date').value = '';
+  document.getElementById('bname').value = '';
+  document.getElementById('bcontact').value = '';
+  document.getElementById('bmsg').value = '';
+  setTimeout(()=> document.getElementById('bookMsg').textContent = '', 4000);
+}
+function clearBooking(){
+  document.getElementById('service').value = '';
+  document.getElementById('date').value = '';
+  document.getElementById('bname').value = '';
+  document.getElementById('bcontact').value = '';
+  document.getElementById('bmsg').value = '';
+  document.getElementById('bookMsg').textContent = '';
+}
+
+/* accessibility: close lightbox on Esc or backdrop */
+lightbox.addEventListener('click', (e)=> { if(e.target === lightbox) closeLightbox(); });
+document.addEventListener('keydown', e=> { if(e.key === 'Escape') closeLightbox(); });
+
+/* init */
+initFilters();
+renderGallery(photos);
+
+/* small helper if you want to pre-fill booking from a selected photo */
+/* function prefillBooking(serviceName){ document.getElementById('service').value = serviceName; window.scrollTo({top: document.getElementById('book').offsetTop - 60, behavior:'smooth'}); } */
+</script>
+</body>
+</html>
